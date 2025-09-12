@@ -6,14 +6,16 @@ import {
   Param,
   Post,
   Put,
+  UseGuards,
 } from '@nestjs/common';
 import { TaskService } from './task.service';
 import { Task } from './task.entity';
+import { JwtAuthGuard } from 'src/auth/guards/auth.guard';
 
 @Controller('task')
 export class TaskController {
   constructor(private taskService: TaskService) {}
-
+  @UseGuards(JwtAuthGuard)
   @Get()
   findAll() {
     return this.taskService.findAll();

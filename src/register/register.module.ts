@@ -8,5 +8,6 @@ import { Register } from './register.entity';
   imports: [TypeOrmModule.forFeature([Register])],
   providers: [RegisterService],
   controllers: [RegisterController],
+  exports: [RegisterService],
 })
 export class RegisterModule {}
