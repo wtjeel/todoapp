@@ -36,4 +36,8 @@ export class RegisterService {
     await this.registerRepository.save(user);
     return { email };
   }
+
+  async findOne(email: string) {
+    return this.registerRepository.findOne({ where: { email } });
+  }
 }
